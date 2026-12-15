@@ -1,0 +1,48 @@
+@LendCore_HostAddress = http://localhost:5000
+@Identity = bank-a-maker
+
+GET {{LendCore_HostAddress}}/api/v1/session
+X-Development-Identity: {{Identity}}
+
+###
+
+GET {{LendCore_HostAddress}}/api/v1/drawdown-form
+X-Development-Identity: {{Identity}}
+
+###
+
+GET {{LendCore_HostAddress}}/api/v1/facilities
+X-Development-Identity: {{Identity}}
+
+###
+
+POST {{LendCore_HostAddress}}/api/v1/drawdowns/preview
+X-Development-Identity: {{Identity}}
+Content-Type: application/json
+
+{
+  "facilityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+  "amount": 1500000.00,
+  "currency": "GBP",
+  "configurationVersion": "bank-a-v1",
+  "customFields": {
+    "deskCode": "LONDON-CORP"
+  }
+}
+
+###
+
+POST {{LendCore_HostAddress}}/api/v1/drawdowns
+X-Development-Identity: {{Identity}}
+Idempotency-Key: demo-bank-a-001
+Content-Type: application/json
+
+{
+  "facilityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+  "amount": 1500000.00,
+  "currency": "GBP",
+  "configurationVersion": "bank-a-v1",
+  "customFields": {
+    "deskCode": "LONDON-CORP"
+  }
+}

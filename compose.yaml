@@ -1,0 +1,55 @@
+name: lendcore
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lendcore}
+      POSTGRES_USER: ${POSTGRES_USER:-lendcore}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lendcore}
+    ports:
+      - "${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - lendcore-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: src/backend/LendCore.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__LendCore: Host=postgres;Port=5432;Database=${POSTGRES_DB:-lendcore};Username=${POSTGRES_USER:-lendcore};Password=${POSTGRES_PASSWORD:-lendcore}
+      Database__Initialize: "true"
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      dockerfile: src/frontend/lendcore-web/Dockerfile
+    ports:
+      - "${WEB_PORT:-4200}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  lendcore-postgres:

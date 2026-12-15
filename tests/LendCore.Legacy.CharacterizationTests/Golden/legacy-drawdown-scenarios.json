@@ -1,0 +1,140 @@
+[
+  {
+    "name": "bank-a-canonical-discounted",
+    "request": {
+      "tenantCode": "BANK_A",
+      "amount": 1500000.00,
+      "currency": "GBP",
+      "deskCode": "LONDON-CORP",
+      "riskCategory": null
+    },
+    "expected": {
+      "accepted": true,
+      "errors": [],
+      "currency": "GBP",
+      "baseFee": 300.00,
+      "pricingAdjustment": -30.00,
+      "finalFee": 270.00,
+      "requiredApprovals": 2,
+      "approvalPolicy": "Bank A amount threshold",
+      "integrationRoute": "Kafka (simulated)"
+    }
+  },
+  {
+    "name": "bank-b-low-risk-standard-pricing",
+    "request": {
+      "tenantCode": "BANK_B",
+      "amount": 500000.00,
+      "currency": "GBP",
+      "deskCode": null,
+      "riskCategory": "Low"
+    },
+    "expected": {
+      "accepted": true,
+      "errors": [],
+      "currency": "GBP",
+      "baseFee": 100.00,
+      "pricingAdjustment": 0.00,
+      "finalFee": 100.00,
+      "requiredApprovals": 1,
+      "approvalPolicy": "Bank B amount and risk threshold",
+      "integrationRoute": "IBM MQ (simulated)"
+    }
+  },
+  {
+    "name": "bank-b-medium-risk-canonical",
+    "request": {
+      "tenantCode": "BANK_B",
+      "amount": 1500000.00,
+      "currency": "GBP",
+      "deskCode": null,
+      "riskCategory": "Medium"
+    },
+    "expected": {
+      "accepted": true,
+      "errors": [],
+      "currency": "GBP",
+      "baseFee": 300.00,
+      "pricingAdjustment": 0.00,
+      "finalFee": 300.00,
+      "requiredApprovals": 2,
+      "approvalPolicy": "Bank B amount and risk threshold",
+      "integrationRoute": "IBM MQ (simulated)"
+    }
+  },
+  {
+    "name": "bank-b-high-risk-small-amount",
+    "request": {
+      "tenantCode": "BANK_B",
+      "amount": 250000.00,
+      "currency": "GBP",
+      "deskCode": null,
+      "riskCategory": "High"
+    },
+    "expected": {
+      "accepted": true,
+      "errors": [],
+      "currency": "GBP",
+      "baseFee": 50.00,
+      "pricingAdjustment": 0.00,
+      "finalFee": 50.00,
+      "requiredApprovals": 3,
+      "approvalPolicy": "Bank B amount and risk threshold",
+      "integrationRoute": "IBM MQ (simulated)"
+    }
+  },
+  {
+    "name": "bank-a-rejects-missing-desk-code",
+    "request": {
+      "tenantCode": "BANK_A",
+      "amount": 1500000.00,
+      "currency": "GBP",
+      "deskCode": null,
+      "riskCategory": null
+    },
+    "expected": {
+      "accepted": false,
+      "errors": [
+        {
+          "code": "desk_code.required",
+          "field": "deskCode",
+          "message": "Desk Code is required for Bank A."
+        }
+      ],
+      "currency": "GBP",
+      "baseFee": null,
+      "pricingAdjustment": null,
+      "finalFee": null,
+      "requiredApprovals": null,
+      "approvalPolicy": null,
+      "integrationRoute": null
+    }
+  },
+  {
+    "name": "bank-b-rejects-invalid-risk-category",
+    "request": {
+      "tenantCode": "BANK_B",
+      "amount": 1500000.00,
+      "currency": "GBP",
+      "deskCode": null,
+      "riskCategory": "Critical"
+    },
+    "expected": {
+      "accepted": false,
+      "errors": [
+        {
+          "code": "risk_category.invalid",
+          "field": "riskCategory",
+          "message": "Risk Category must be Low, Medium, or High."
+        }
+      ],
+      "currency": "GBP",
+      "baseFee": null,
+      "pricingAdjustment": null,
+      "finalFee": null,
+      "requiredApprovals": null,
+      "approvalPolicy": null,
+      "integrationRoute": null
+    }
+  }
+]

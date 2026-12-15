@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: lendcore_tests
+          POSTGRES_USER: lendcore
+          POSTGRES_PASSWORD: lendcore
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U lendcore -d lendcore_tests"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/frontend/lendcore-web/package-lock.json
+      - run: dotnet restore LendCore.slnx
+      - run: dotnet build LendCore.slnx --no-restore --configuration Release
+      - run: dotnet test LendCore.slnx --no-build --no-restore --configuration Release
+      - run: npm ci
+        working-directory: src/frontend/lendcore-web
+      - run: npm test -- --watch=false
+        working-directory: src/frontend/lendcore-web
+      - run: npm run build
+        working-directory: src/frontend/lendcore-web
+      - run: docker compose config --quiet

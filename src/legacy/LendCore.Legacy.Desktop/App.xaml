@@ -1,0 +1,8 @@
+<Application x:Class="LendCore.Legacy.Desktop.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <SolidColorBrush x:Key="Navy" Color="#12243D" />
+    <Style TargetType="TextBox"><Setter Property="Padding" Value="9"/><Setter Property="Margin" Value="0,4,0,12"/></Style>
+    <Style TargetType="ComboBox"><Setter Property="Padding" Value="7"/><Setter Property="Margin" Value="0,4,0,12"/></Style>
+    <Style TargetType="Button"><Setter Property="Padding" Value="18,9"/><Setter Property="Background" Value="#2448C6"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderThickness" Value="0"/></Style>
+  </Application.Resources>
+</Application>

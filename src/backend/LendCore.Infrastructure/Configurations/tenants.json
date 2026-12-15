@@ -1,0 +1,128 @@
+[
+  {
+    "tenantCode": "BANK_A",
+    "version": "bank-a-v1",
+    "active": true,
+    "currency": "GBP",
+    "fields": [
+      {
+        "key": "deskCode",
+        "label": "Desk Code",
+        "kind": "text",
+        "required": true,
+        "options": [],
+        "validatorId": "field.metadata-v1",
+        "requiredCode": "desk_code.required",
+        "invalidCode": "desk_code.invalid",
+        "requiredMessage": "Desk Code is required for Bank A.",
+        "invalidMessage": "Desk Code is invalid."
+      }
+    ],
+    "pricing": {
+      "strategyId": "pricing.percentage-v1",
+      "feeRate": 0.0002,
+      "adjustmentRate": -0.10
+    },
+    "approval": {
+      "policyId": "approval.configured-rules-v1",
+      "policyName": "Bank A amount threshold",
+      "defaultApprovals": 1,
+      "rules": [
+        {
+          "requiredApprovals": 2,
+          "minimumAmount": 1000000.00,
+          "fieldKey": null,
+          "fieldValues": []
+        }
+      ]
+    },
+    "integration": {
+      "resolverId": "integration.configured-v1",
+      "route": "Kafka (simulated)"
+    }
+  },
+  {
+    "tenantCode": "BANK_B",
+    "version": "bank-b-v1",
+    "active": true,
+    "currency": "GBP",
+    "fields": [
+      {
+        "key": "riskCategory",
+        "label": "Risk Category",
+        "kind": "select",
+        "required": true,
+        "options": ["Low", "Medium", "High"],
+        "validatorId": "field.metadata-v1",
+        "requiredCode": "risk_category.required",
+        "invalidCode": "risk_category.invalid",
+        "requiredMessage": "Risk Category is required for Bank B.",
+        "invalidMessage": "Risk Category must be Low, Medium, or High."
+      }
+    ],
+    "pricing": {
+      "strategyId": "pricing.percentage-v1",
+      "feeRate": 0.0002,
+      "adjustmentRate": 0.00
+    },
+    "approval": {
+      "policyId": "approval.configured-rules-v1",
+      "policyName": "Bank B amount and risk threshold",
+      "defaultApprovals": 1,
+      "rules": [
+        {
+          "requiredApprovals": 3,
+          "minimumAmount": 2000000.00,
+          "fieldKey": "riskCategory",
+          "fieldValues": ["High"]
+        },
+        {
+          "requiredApprovals": 2,
+          "minimumAmount": 1000000.00,
+          "fieldKey": "riskCategory",
+          "fieldValues": ["Medium"]
+        }
+      ]
+    },
+    "integration": {
+      "resolverId": "integration.configured-v1",
+      "route": "IBM MQ (simulated)"
+    }
+  },
+  {
+    "tenantCode": "BANK_C",
+    "version": "bank-c-v1",
+    "active": true,
+    "currency": "GBP",
+    "fields": [
+      {
+        "key": "regionalReference",
+        "label": "Regional Reference",
+        "kind": "text",
+        "required": true,
+        "options": [],
+        "validatorId": "field.metadata-v1",
+        "requiredCode": "regional_reference.required",
+        "invalidCode": "regional_reference.invalid",
+        "requiredMessage": "Regional Reference is required for Bank C.",
+        "invalidMessage": "Regional Reference is invalid."
+      }
+    ],
+    "pricing": {
+      "strategyId": "pricing.percentage-v1",
+      "feeRate": 0.0002,
+      "adjustmentRate": 0.05
+    },
+    "approval": {
+      "policyId": "approval.configured-rules-v1",
+      "policyName": "Bank C configured threshold",
+      "defaultApprovals": 2,
+      "rules": []
+    },
+    "integration": {
+      "resolverId": "integration.configured-v1",
+      "route": "File drop (simulated)"
+    }
+  }
+]
+

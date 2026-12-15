@@ -1,0 +1,5 @@
+[
+  { "tenantCode": "BANK_A", "mode": "Shadow", "version": "migration-a-v1" },
+  { "tenantCode": "BANK_B", "mode": "Legacy", "version": "migration-b-v1" },
+  { "tenantCode": "BANK_C", "mode": "Modern", "version": "migration-c-v1" }
+]

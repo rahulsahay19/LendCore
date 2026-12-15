@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/LendCore.Api/LendCore.Api.csproj" />
+    <Project Path="src/backend/LendCore.Application/LendCore.Application.csproj" />
+    <Project Path="src/backend/LendCore.Domain/LendCore.Domain.csproj" />
+    <Project Path="src/backend/LendCore.Extensions/LendCore.Extensions.csproj" />
+    <Project Path="src/backend/LendCore.Infrastructure/LendCore.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/legacy/">
+    <Project Path="src/legacy/LendCore.Legacy.Business/LendCore.Legacy.Business.csproj" />
+    <Project Path="src/legacy/LendCore.Legacy.Data/LendCore.Legacy.Data.csproj" />
+    <Project Path="src/legacy/LendCore.Legacy.Desktop/LendCore.Legacy.Desktop.csproj" />
+    <Project Path="src/legacy/LendCore.Legacy.DesktopClient/LendCore.Legacy.DesktopClient.csproj" />
+  </Folder>
+  <Folder Name="/src/modernization/">
+    <Project Path="src/modernization/LendCore.LegacyAdapter/LendCore.LegacyAdapter.csproj" />
+    <Project Path="src/modernization/LendCore.MigrationRouter/LendCore.MigrationRouter.csproj" />
+    <Project Path="src/modernization/LendCore.ParityEngine/LendCore.ParityEngine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LendCore.Api.IntegrationTests/LendCore.Api.IntegrationTests.csproj" />
+    <Project Path="tests/LendCore.ArchitectureTests/LendCore.ArchitectureTests.csproj" />
+    <Project Path="tests/LendCore.Legacy.CharacterizationTests/LendCore.Legacy.CharacterizationTests.csproj" />
+    <Project Path="tests/LendCore.ModernizationTests/LendCore.ModernizationTests.csproj" />
+  </Folder>
+</Solution>

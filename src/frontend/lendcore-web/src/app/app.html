@@ -1,0 +1,39 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/dashboard" aria-label="LendCore home">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span><strong>LendCore</strong><small>Modern lending platform</small></span>
+    </a>
+    <div class="tenant-context">
+      <span class="environment">Development</span>
+      <label>
+        <span>Authenticated tenant</span>
+        <select [value]="identity.active().code" (change)="switchTenant($event)">
+          @for (tenant of identity.tenants; track tenant.code) {
+            <option [value]="tenant.code">{{ tenant.label }} · {{ tenant.region }}</option>
+          }
+        </select>
+      </label>
+      <span class="user-avatar">{{ identity.active().label.slice(-1) }}</span>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <p class="nav-label">Workspace</p>
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active"><span>⌂</span>Dashboard</a>
+      <a routerLink="/drawdown" routerLinkActive="active"><span>＋</span>New drawdown</a>
+      <a routerLink="/approvals" routerLinkActive="active"><span>✓</span>Approvals</a>
+      <a routerLink="/customization" routerLinkActive="active"><span>⚙</span>Customization</a>
+      <a routerLink="/parity" routerLinkActive="active"><span>⇄</span>Parity lab</a>
+      <a routerLink="/audit" routerLinkActive="active"><span>◷</span>Audit trail</a>
+    </nav>
+    <div class="sidebar-note">
+      <span class="note-icon">i</span>
+      <div><strong>Illustrative prototype</strong><p>All financial data and institutions are fictional.</p></div>
+    </div>
+    <div class="version">Product v0.4 <span>Phase 4</span></div>
+  </aside>
+
+  <main class="workspace"><router-outlet /></main>
+</div>

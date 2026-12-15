@@ -1,0 +1,81 @@
+# LendCore
+
+LendCore is an interview-ready institutional-lending modernization prototype. One Angular application, stable ASP.NET Core API, and tenant-neutral domain core support Bank A, Bank B, and Bank C through validated versioned configuration and an allowlisted extension registry.
+
+All banks, users, transactions, and integration routes are fictional. Kafka, IBM MQ, and file-drop delivery are explicitly simulated.
+
+## Legacy thick-client demonstration
+
+On Windows, launch the intentionally hard-coded WPF client:
+
+```text
+dotnet run --project src/legacy/LendCore.Legacy.Desktop
+```
+
+It shows separate Bank A and Bank B field branches, customer-specific desktop data, and the redistribution cost of policy changes. Bank C is intentionally unsupported. The modern API places this processor behind an anti-corruption adapter and supports `Legacy`, `Shadow`, and `Modern` routing modes from versioned policy. See [incremental modernization](docs/INCREMENTAL_MODERNIZATION.md).
+
+## Run the complete application
+
+Prerequisite: Docker Desktop with Docker Compose.
+
+Windows PowerShell:
+
+```powershell
+./scripts/setup.ps1
+```
+
+Bash:
+
+```bash
+./scripts/setup.sh
+```
+
+Open <http://localhost:4200>. The API is available at <http://localhost:8080>; PostgreSQL is published on port `55432`. All three services have health checks and Compose waits for readiness.
+
+Interactive API documentation is available at <http://localhost:8080/swagger>. Select **Authorize** and enter a fictional `X-Development-Identity`, such as `bank-b-maker`, before using **Try it out**.
+
+To stop the application while preserving data, run `docker compose down`. To remove the deterministic demo database as well, run `docker compose down --volumes`.
+
+## Run the Bank C demonstration
+
+After startup, Windows users can execute `./scripts/demo.ps1`. Bash users need `curl` and `jq` and can execute `./scripts/demo.sh`.
+
+The script resolves Bank C metadata, previews GBP 1,500,000, verifies a GBP 315 final fee, submits the drawdown, records two distinct approvals, posts it, and dispatches the simulated file-drop event.
+
+Bank C was added without changing the modern domain or introducing a customer branch. Its configuration selects the already-approved metadata validator, percentage pricing strategy, configured approval policy, and integration resolver. Bank C remains intentionally absent from the legacy processor.
+
+## Tenant behavior
+
+| Tenant | Metadata field | Pricing | Approvals | Route |
+| --- | --- | --- | --- | --- |
+| Bank A | Desk Code | 10% fee discount | 2 at GBP 1m+ | Kafka (simulated) |
+| Bank B | Risk Category | Standard fee | Amount/risk rules | IBM MQ (simulated) |
+| Bank C | Regional Reference | 5% fee surcharge | 2 | File drop (simulated) |
+
+Switching tenants changes these values without replacing the Angular component, API contract, or domain core.
+
+## Local verification
+
+With the Compose PostgreSQL service running:
+
+```text
+dotnet build LendCore.slnx --no-restore -m:1 -p:UseSharedCompilation=false
+dotnet test LendCore.slnx --no-build --no-restore -m:1
+cd src/frontend/lendcore-web
+npm test -- --watch=false
+npm run build
+```
+
+CI runs the equivalent backend and frontend checks with PostgreSQL 17. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for recorded results and [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) for the presentation flow.
+
+## Structure
+
+- `src/backend/LendCore.Domain` — deterministic tenant-neutral financial model.
+- `src/backend/LendCore.Application` — use cases, ports, pipeline, and extension contracts.
+- `src/backend/LendCore.Extensions` — approved generic strategies and policies.
+- `src/backend/LendCore.Infrastructure` — PostgreSQL, configuration, outbox, and simulated adapters.
+- `src/legacy` — WPF thick client plus hard-coded legacy business and data assemblies.
+- `src/modernization` — legacy adapter, migration router, and normalized parity engine.
+- `src/backend/LendCore.Api` — stable authenticated HTTP boundary.
+- `src/frontend/lendcore-web` — Angular 22 standalone metadata-driven workspace.
+- `tests` — architecture, characterization, differential, and PostgreSQL integration tests.

@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\backend\LendCore.Domain\LendCore.Domain.csproj" />
+    <ProjectReference Include="..\..\src\backend\LendCore.Application\LendCore.Application.csproj" />
+    <ProjectReference Include="..\..\src\backend\LendCore.Extensions\LendCore.Extensions.csproj" />
+    <ProjectReference Include="..\..\src\backend\LendCore.Infrastructure\LendCore.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\legacy\LendCore.Legacy.Business\LendCore.Legacy.Business.csproj" />
+    <ProjectReference Include="..\..\src\legacy\LendCore.Legacy.DesktopClient\LendCore.Legacy.DesktopClient.csproj" />
+    <ProjectReference Include="..\..\src\modernization\LendCore.LegacyAdapter\LendCore.LegacyAdapter.csproj" />
+    <ProjectReference Include="..\..\src\modernization\LendCore.MigrationRouter\LendCore.MigrationRouter.csproj" />
+    <ProjectReference Include="..\..\src\modernization\LendCore.ParityEngine\LendCore.ParityEngine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\LendCore.Legacy.CharacterizationTests\Golden\legacy-drawdown-scenarios.json"
+          Link="Golden\legacy-drawdown-scenarios.json"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
